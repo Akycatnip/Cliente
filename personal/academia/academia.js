@@ -191,6 +191,7 @@ function validarFormulario() {
    A.4 REGISTRO DEL APRENDIZ
 ========================================= */
 
+//guardar el aprendiz en localstorage al enviar el formulario
 formulario.addEventListener("submit", (evento) => {
 
     evento.preventDefault();
