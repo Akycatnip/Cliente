@@ -1,0 +1,131 @@
+/* ===== Academia de Valkar · estilos ===== */
+:root {
+  --fondo: #f3efe6;
+  --tarjeta: #ffffff;
+  --texto: #2b2a33;
+  --acento: #6a3fb5;
+  --acento-texto: #ffffff;
+  --borde: #d8d1c2;
+  --error: #c0262d;
+  --ok: #2a7d46;
+  --suave: #ece6f7;
+}
+
+body.noche {
+  --fondo: #17141f;
+  --tarjeta: #231f2e;
+  --texto: #ece8f5;
+  --acento: #a98be8;
+  --acento-texto: #17141f;
+  --borde: #3b3550;
+  --error: #ff7b82;
+  --ok: #6fd391;
+  --suave: #2f2942;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.45;
+}
+
+/* Clase para esconder cualquier elemento */
+.oculto { display: none !important; }
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--acento);
+  color: var(--acento-texto);
+}
+.cabecera h1 { margin: 0; font-size: 1.4rem; }
+
+main {
+  max-width: 960px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: grid;
+  gap: 1rem;
+}
+#tablon { display: grid; gap: 1rem; }
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin: 0;
+}
+.tarjeta h2 { margin-top: 0; font-size: 1.15rem; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  padding: 0.45rem 0.9rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--acento);
+  color: var(--acento-texto);
+}
+button:hover { filter: brightness(1.1); }
+.cabecera button { background: var(--acento-texto); color: var(--acento); }
+#abandonar { background: var(--error); color: #fff; justify-self: start; }
+
+/* Formulario */
+.campo { margin: 0 0 1rem; padding: 0; border: 0; display: grid; gap: 0.25rem; }
+.campo label, legend { font-weight: 600; padding: 0; }
+.campo .opcion { font-weight: 400; display: inline-flex; gap: 0.4rem; align-items: center; margin-right: 1rem; }
+input[type="text"], select {
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  max-width: 340px;
+}
+.error { color: var(--error); font-size: 0.85rem; min-height: 1.1em; }
+
+/* Tablón */
+.herramientas { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.herramientas input[type="text"] { flex: 1 1 220px; }
+.opcion { display: inline-flex; gap: 0.4rem; align-items: center; }
+
+.columnas { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
+@media (max-width: 700px) { .columnas { grid-template-columns: 1fr; } }
+
+#hechizos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+#hechizos li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+#hechizos li:hover { background: var(--suave); }
+#hechizos li.aprendido { border-color: var(--ok); }
+#hechizos li.aprendido .texto { color: var(--ok); text-decoration: line-through; }
+
+#pergamino {
+  min-height: 6rem;
+  padding: 0.75rem;
+  background: var(--suave);
+  border-radius: 8px;
+  font-style: italic;
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--borde); }
+th { background: var(--suave); }
+
+#ficha { font-weight: 600; font-size: 1.05rem; }
+#mana { font-weight: 600; margin-bottom: 0; }

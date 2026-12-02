@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academia de Valkar</title>
+  <link rel="stylesheet" href="academia.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Academia de Hechiceros de Valkar</h1>
+    <button id="tema" type="button">Cambiar tema</button>
+  </header>
+
+  <main>
+    <!-- PANTALLA 1: matrícula -->
+    <section id="registro" class="tarjeta">
+      <h2>Matrícula</h2>
+      <form id="formulario" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required>
+          <span class="error" id="errorNombre"></span>
+        </div>
+
+        <div class="campo">
+          <label for="escuela">Escuela de magia</label>
+          <select id="escuela" name="escuela" required>
+            <option value="">— Elige —</option>
+            <option value="Fuego">Fuego</option>
+            <option value="Agua">Agua</option>
+            <option value="Aire">Aire</option>
+            <option value="Tierra">Tierra</option>
+          </select>
+          <span class="error"></span>
+        </div>
+
+        <div class="campo">
+          <label for="codigo">Código de carné</label>
+          <input type="text" id="codigo" name="codigo" placeholder="AB-1234" required>
+          <span class="error" id="errorCodigo"></span>
+        </div>
+
+        <fieldset class="campo">
+          <legend>Turno</legend>
+          <label class="opcion"><input type="radio" name="turno" value="Mañana" required> Mañana</label>
+          <label class="opcion"><input type="radio" name="turno" value="Tarde"> Tarde</label>
+          <span class="error" id="errorTurno"></span>
+        </fieldset>
+
+        <button type="submit">Matricularme</button>
+      </form>
+    </section>
+
+    <!-- PANTALLA 2: tablón del grimorio (empieza oculta) -->
+    <section id="tablon" class="oculto">
+      <p id="ficha" class="tarjeta"></p>
+
+      <div class="herramientas tarjeta">
+        <input type="text" id="buscador" placeholder="Buscar hechizo…">
+        <label class="opcion"><input type="checkbox" id="soloPendientes"> Solo pendientes</label>
+      </div>
+
+      <div class="columnas">
+        <div class="tarjeta">
+          <h2>Grimorio</h2>
+          <ul id="hechizos"></ul>
+        </div>
+
+        <aside class="tarjeta">
+          <h2>Pergamino</h2>
+          <div id="pergamino">Pasa el ratón por un hechizo para leerlo.</div>
+        </aside>
+      </div>
+
+      <div class="tarjeta">
+        <h2>Hechizos aprendidos</h2>
+        <table>
+          <thead>
+            <tr><th>Hechizo</th><th>Nivel</th><th>Maná</th></tr>
+          </thead>
+          <tbody id="aprendidos">
+            <tr><td>Hechizo de ejemplo</td><td>1</td><td>10</td></tr>
+            <tr><td>Otro hechizo de ejemplo</td><td>2</td><td>20</td></tr>
+          </tbody>
+        </table>
+        <p id="mana"></p>
+      </div>
+
+      <button id="abandonar" type="button">Abandonar la academia</button>
+    </section>
+  </main>
+
+  <script type="module" src="academia.js"></script>
+</body>
+</html>

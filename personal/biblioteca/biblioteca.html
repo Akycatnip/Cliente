@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca de Liones</title>
+  <link rel="stylesheet" href="biblioteca.css">
+  <script src="biblioteca.js" type="module"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div>
+      <p class="etiqueta">BIBLIOTECA MUNICIPAL</p>
+      <h1>La biblioteca de Liones</h1>
+      <p class="subtitulo">Un libro siempre es una buena aventura.</p>
+    </div>
+    <button id="tema" class="boton boton-secundario" type="button">Cambiar tema</button>
+  </header>
+
+  <main class="contenedor">
+    <section id="registro" class="panel panel-registro">
+      <p class="etiqueta">HAZTE SOCIO/A</p>
+      <h2>Tu próxima lectura empieza aquí</h2>
+      <p class="intro">Regístrate para consultar el catálogo y gestionar tus préstamos.</p>
+      <form id="formulario" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" required>
+          <span class="error"></span>
+        </div>
+        <div class="campo">
+          <label for="categoria">Categoría de socio</label>
+          <select id="categoria" name="categoria" required>
+            <option value="">— Elige —</option>
+            <option value="Básica">Básica</option>
+            <option value="Premium">Premium</option>
+            <option value="Juvenil">Juvenil</option>
+          </select>
+          <span class="error"></span>
+        </div>
+        <div class="campo">
+          <label for="ciudad">Ciudad</label>
+          <input id="ciudad" name="ciudad" type="text" required>
+          <span class="error"></span>
+        </div>
+        <button class="boton boton-principal" type="submit">Entrar en la biblioteca</button>
+      </form>
+    </section>
+
+    <section id="panel" class="oculto">
+      <div class="ficha panel">
+        <div>
+          <p class="etiqueta">ÁREA PERSONAL</p>
+          <h2>¡Bienvenido/a!</h2>
+          <p id="ficha"></p>
+        </div>
+        <button id="cerrarSesion" class="boton boton-secundario" type="button">Cerrar sesión</button>
+      </div>
+
+      <div class="cabecera-seccion">
+        <div>
+          <p class="etiqueta">DESCUBRE TU PRÓXIMA HISTORIA</p>
+          <h2>Catálogo de libros</h2>
+        </div>
+        <p id="contador" class="contador">Préstamos activos: 0</p>
+      </div>
+
+      <div id="catalogo" class="catalogo"></div>
+
+      <section class="panel detalle-panel">
+        <p class="etiqueta">SINOPSIS</p>
+        <p id="detalle">Pasa el ratón por un libro para consultar su sinopsis.</p>
+      </section>
+
+      <section class="panel tabla-panel">
+        <p class="etiqueta">TU HISTORIAL</p>
+        <h2>Libros devueltos</h2>
+        <table>
+          <thead><tr><th>Título</th><th>Autor</th></tr></thead>
+          <tbody id="devueltos">
+            <tr><td>Libro de ejemplo</td><td>Autor de ejemplo</td></tr>
+            <tr><td>Otro ejemplo</td><td>Otra autora</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+  <footer>Biblioteca de Liones · Lee, descubre, comparte</footer>
+</body>
+</html>
