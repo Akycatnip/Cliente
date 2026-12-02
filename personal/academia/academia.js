@@ -110,7 +110,7 @@ aplicarTema();
 tema.addEventListener("click", () => {
 
     const noche = document.body.classList.toggle("noche");
-
+//guardar tema el local storage
     if (noche) {
         localStorage.setItem("aspecto", "noche");
     } else {
@@ -132,7 +132,7 @@ function validarCodigo() {
         errorCodigo.textContent = "Este campo es obligatorio";
         return false;
     }
-
+//comprobamos que cumple el patrón
     if (!patronCodigo.test(valor)) {
         errorCodigo.textContent =
             "Dos letras mayúsculas, guion y 4 cifras (AB-1234)";
@@ -168,12 +168,12 @@ function validarFormulario() {
         errorEscuela.textContent = "";
     }
 
-    // Código
+    // Código validad por la función definida arriba
     if (!validarCodigo()) {
         correcto = false;
     }
 
-    // Turno
+    // Turno con radio buttons
     const turnoSeleccionado =
         document.querySelector('input[name="turno"]:checked');
 
@@ -217,7 +217,7 @@ formulario.addEventListener("submit", (evento) => {
         // Vaciar formulario
         formulario.reset();
 
-        // Mostrar tablón
+        // Mostrar tablón con función definida abajo
         mostrarTablon();
     }
 
@@ -294,7 +294,7 @@ function pintarHechizos() {
 
     });
 
-    aplicarFiltros();
+    aplicarFiltros(); //definida abajo
 }
 
 
