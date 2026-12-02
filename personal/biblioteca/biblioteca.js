@@ -111,7 +111,7 @@ function validarFormulario() {
         }
     });
 
-    return correcto;
+    return correcto; //devoolverá true si todo es correcto, false si hay algún error
 }
 
 
@@ -120,14 +120,14 @@ function validarFormulario() {
 formulario.addEventListener("submit", (evento) => {
     evento.preventDefault();
 
-    if (validarFormulario()) {
+    if (validarFormulario()) {//como validarFormulario devuelve true o false, podemos usarlo directamente en el if
 
         socio = {
             nombre: nombre.value.trim(),
             categoria: categoria.value,
             ciudad: ciudad.value.trim()
         };
-
+            //guardar socio en localStorage
         localStorage.setItem("socio", JSON.stringify(socio));
 
         formulario.reset();
